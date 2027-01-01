@@ -932,6 +932,16 @@ def test_pad():
     assert text.plain == "  foo  "
 
 
+@pytest.mark.parametrize("count", [0, -1, -3, -10])
+def test_pad_non_positive_count(count: int) -> None:
+    for method in ("pad", "pad_left", "pad_right"):
+        text = Text("abc")
+        text.stylize("red", 0, 3)
+        getattr(text, method)(count)
+        assert text.plain == "abc"
+        assert text._spans == [Span(0, 3, "red")]
+
+
 def test_align_left():
     text = Text("foo")
     text.align("left", 10)

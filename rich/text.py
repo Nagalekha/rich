@@ -889,11 +889,11 @@ class Text(JupyterMixin):
         """Pad left and right with a given number of characters.
 
         Args:
-            count (int): Width of padding.
+            count (int): Width of padding. Has no effect if less than 1.
             character (str): The character to pad with. Must be a string of length 1.
         """
         assert len(character) == 1, "Character must be a string of length 1"
-        if count:
+        if count > 0:
             pad_characters = character * count
             self.plain = f"{pad_characters}{self.plain}{pad_characters}"
             _Span = Span
@@ -906,11 +906,11 @@ class Text(JupyterMixin):
         """Pad the left with a given character.
 
         Args:
-            count (int): Number of characters to pad.
+            count (int): Number of characters to pad. Has no effect if less than 1.
             character (str, optional): Character to pad with. Defaults to " ".
         """
         assert len(character) == 1, "Character must be a string of length 1"
-        if count:
+        if count > 0:
             self.plain = f"{character * count}{self.plain}"
             _Span = Span
             self._spans[:] = [
@@ -922,11 +922,11 @@ class Text(JupyterMixin):
         """Pad the right with a given character.
 
         Args:
-            count (int): Number of characters to pad.
+            count (int): Number of characters to pad. Has no effect if less than 1.
             character (str, optional): Character to pad with. Defaults to " ".
         """
         assert len(character) == 1, "Character must be a string of length 1"
-        if count:
+        if count > 0:
             self.plain = f"{self.plain}{character * count}"
 
     def align(self, align: AlignMethod, width: int, character: str = " ") -> None:
